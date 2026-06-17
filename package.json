@@ -1,0 +1,24 @@
+{
+  "name": "blog2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blog fullstack monorepo (React + Vite + Express + MongoDB)",
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,magenta --kill-others-on-fail \"pnpm dev:back\" \"pnpm dev:front\"",
+    "dev:back": "pnpm --filter backend run dev",
+    "dev:front": "pnpm --filter frontend run dev",
+    "build": "pnpm --filter frontend run build",
+    "start": "pnpm --filter backend run start",
+    "lint": "pnpm --filter frontend run lint",
+    "preview": "pnpm --filter frontend run preview",
+    "clean": "pnpm -r exec rm -rf node_modules dist"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@10.28.1",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}

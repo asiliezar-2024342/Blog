@@ -1,0 +1,40 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Back_Blog/Dockerfile
+    container_name: blog2-backend
+    restart: unless-stopped
+    env_file:
+      - ./Back_Blog/.env
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    networks:
+      - blog-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/blog/v1/projects"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Front_Blog/Dockerfile
+    container_name: blog2-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:80"
+    networks:
+      - blog-net
+
+networks:
+  blog-net:
+    driver: bridge
